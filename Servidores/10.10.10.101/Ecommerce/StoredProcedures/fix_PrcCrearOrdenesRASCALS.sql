@@ -42,14 +42,14 @@ Insert Into [STILOTEX05\UNO].[Temporales].[dbo].[MovimientoTmpGenerico00]
 */
 
 -- INSERTE LA LÓGICA DE ACTUALIZACIÓN JUSTO ANTES DEL SELECT @Consecutivo:
-If Exists (Select 1 From [STILOTEX05\UNO].StilotexUEE.dbo.t200_mm_terceros Where f200_nit = a.Nit)
+If Exists (Select 1 From [STILOTEX05\UNO].StilotexUEE.dbo.t200_mm_terceros t Inner Join #Terceros temp On t.f200_nit = temp.Nit)
 Begin
     -- El cliente ya existe. Actualizamos su dirección por defecto (Punto 000).
     Update cont
-       Set cont.f015_direccion1 = a.Direccion,
+       Set cont.f015_direccion1 = temp.Direccion,
            cont.f015_id_ciudad = @IdCiudadDANE,
            cont.f015_id_depto = @IdDepto
       From [STILOTEX05\UNO].StilotexUEE.dbo.t015_mm_contactos cont
      Inner Join [STILOTEX05\UNO].StilotexUEE.dbo.t200_mm_terceros terc On cont.f015_rowid = terc.f200_rowid_contacto
-     Where terc.f200_nit = a.Nit
+     Inner Join #Terceros temp On terc.f200_nit = temp.Nit
 End
